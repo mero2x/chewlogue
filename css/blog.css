@@ -1,0 +1,588 @@
+/* ============================================
+   丸 (Maru) - Blog Styles
+   Gallery, Post Cards, Filtering
+   ============================================ */
+
+/* ============================================
+   Main Content
+   ============================================ */
+
+.main-content {
+  min-height: calc(100vh - var(--header-height));
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-16);
+}
+
+/* ============================================
+   Filter Bar
+   ============================================ */
+
+.filter-bar {
+  margin-bottom: var(--space-8);
+}
+
+.filter-bar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ============================================
+   Gallery Grid
+   ============================================ */
+
+.gallery-section {
+  position: relative;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-8);
+  }
+}
+
+/* ============================================
+   Post Card
+   ============================================ */
+
+.post-card {
+  position: relative;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border: 1px solid var(--color-border);
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-border-light);
+}
+
+.post-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.post-card-image-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg-tertiary);
+}
+
+.post-card-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.post-card:hover .post-card-image {
+  transform: scale(1.05);
+}
+
+.post-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.7) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.post-card:hover .post-card-overlay {
+  opacity: 1;
+}
+
+.post-card-content {
+  padding: var(--space-4);
+}
+
+.post-card-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+  line-height: var(--line-height-tight);
+}
+
+.post-card-date {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.post-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.post-card-tag {
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+}
+
+/* Post Type: Photo (single image, full aspect ratio) */
+.post-card[data-type="photo"] .post-card-image-container {
+  aspect-ratio: 4 / 3;
+}
+
+.post-card[data-type="photo"] .post-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Post Type: Photoset (grid of images) */
+.post-card[data-type="photoset"] .post-card-image-container {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.post-card[data-type="photoset"] .post-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Post Type: Text (no image, just content preview) */
+.post-card[data-type="text"] {
+  min-height: 200px;
+}
+
+.post-card[data-type="text"] .post-card-content {
+  padding: var(--space-6);
+}
+
+.post-card[data-type="text"] .post-card-excerpt {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+/* Post Type: Quote */
+.post-card[data-type="quote"] {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+}
+
+.post-card[data-type="quote"] .post-card-content {
+  padding: var(--space-6);
+  width: 100%;
+}
+
+.post-card-quote {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  font-style: italic;
+  color: var(--color-text-primary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-4);
+  position: relative;
+  padding-left: var(--space-6);
+}
+
+.post-card-quote::before {
+  content: '"';
+  position: absolute;
+  left: 0;
+  top: -8px;
+  font-size: var(--text-4xl);
+  color: var(--color-accent);
+  opacity: 0.5;
+}
+
+.post-card-author {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+/* ============================================
+   Loading State
+   ============================================ */
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  min-height: 400px;
+}
+
+/* ============================================
+   Empty State
+   ============================================ */
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-16);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   Load More
+   ============================================ */
+
+.load-more-container {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-8) 0;
+}
+
+/* ============================================
+   Skeleton Loading
+   ============================================ */
+
+.post-card-skeleton {
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.post-card-skeleton-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-secondary) 0%,
+    var(--color-bg-tertiary) 50%,
+    var(--color-bg-secondary) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.post-card-skeleton-content {
+  padding: var(--space-4);
+}
+
+.post-card-skeleton-title {
+  height: 20px;
+  width: 70%;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.post-card-skeleton-date {
+  height: 14px;
+  width: 40%;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.footer {
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-16);
+}
+
+/* ============================================
+   Post Detail View
+   ============================================ */
+
+.post-header-actions {
+  margin-bottom: var(--space-8);
+}
+
+.post-detail {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.post-detail-header {
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.post-detail-title {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-4);
+}
+
+.post-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.post-detail-date {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+
+.post-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.post-detail-body {
+  font-size: var(--text-lg);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+}
+
+.post-detail-body h1,
+.post-detail-body h2,
+.post-detail-body h3,
+.post-detail-body h4,
+.post-detail-body h5,
+.post-detail-body h6 {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.post-detail-body h1 {
+  font-size: var(--text-3xl);
+}
+
+.post-detail-body h2 {
+  font-size: var(--text-2xl);
+}
+
+.post-detail-body h3 {
+  font-size: var(--text-xl);
+}
+
+.post-detail-body p {
+  margin-bottom: var(--space-6);
+}
+
+.post-detail-body ul,
+.post-detail-body ol {
+  margin-bottom: var(--space-6);
+  padding-left: var(--space-6);
+}
+
+.post-detail-body ul {
+  list-style-type: disc;
+}
+
+.post-detail-body ol {
+  list-style-type: decimal;
+}
+
+.post-detail-body li {
+  margin-bottom: var(--space-2);
+}
+
+.post-detail-body a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.post-detail-body a:hover {
+  color: var(--color-accent-hover);
+}
+
+.post-detail-body blockquote {
+  border-left: 4px solid var(--color-accent);
+  padding-left: var(--space-6);
+  margin: var(--space-6) 0;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.post-detail-body code {
+  background-color: var(--color-bg-secondary);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--color-accent);
+}
+
+.post-detail-body pre {
+  background-color: var(--color-bg-secondary);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--color-border);
+}
+
+.post-detail-body pre code {
+  background: none;
+  padding: 0;
+  color: var(--color-text-primary);
+}
+
+.post-detail-body img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  margin: var(--space-8) 0;
+  box-shadow: var(--shadow-md);
+}
+
+.post-detail-body hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-8) 0;
+}
+
+/* Post Type: Photo */
+.post-detail[data-type="photo"] .post-detail-image-container {
+  margin: var(--space-8) 0;
+}
+
+.post-detail[data-type="photo"] .post-detail-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.post-detail-image-caption {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  font-style: italic;
+}
+
+/* Post Type: Photoset */
+.post-detail[data-type="photoset"] .post-detail-photoset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-8) 0;
+}
+
+@media (min-width: 768px) {
+  .post-detail[data-type="photoset"] .post-detail-photoset {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.post-detail-photo-item {
+  position: relative;
+}
+
+.post-detail-photo-item img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform var(--transition-base);
+}
+
+.post-detail-photo-item img:hover {
+  transform: scale(1.02);
+}
+
+.post-detail-photo-item .post-detail-image-caption {
+  margin-top: var(--space-2);
+}
+
+/* Post Type: Quote */
+.post-detail[data-type="quote"] .post-detail-quote {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-medium);
+  font-style: italic;
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+  text-align: center;
+  padding: var(--space-12) var(--space-8);
+  position: relative;
+  margin: var(--space-8) 0;
+}
+
+.post-detail[data-type="quote"] .post-detail-quote::before,
+.post-detail[data-type="quote"] .post-detail-quote::after {
+  content: '"';
+  font-size: var(--text-5xl);
+  color: var(--color-accent);
+  opacity: 0.3;
+  position: absolute;
+}
+
+.post-detail[data-type="quote"] .post-detail-quote::before {
+  top: var(--space-4);
+  left: var(--space-4);
+}
+
+.post-detail[data-type="quote"] .post-detail-quote::after {
+  bottom: var(--space-4);
+  right: var(--space-4);
+}
+
+/* Error State */
+.error-state {
+  text-align: center;
+  padding: var(--space-16);
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.error-state h1 {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-4);
+}
+

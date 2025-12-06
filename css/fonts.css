@@ -1,0 +1,25 @@
+/* ============================================
+   丸 (Maru) - Font Loading
+   Mulish font from Google Fonts
+   ============================================ */
+
+/*
+ * To use Mulish font, add this to your HTML <head>:
+ *
+ * <link rel="preconnect" href="https://fonts.googleapis.com">
+ * <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ * <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+ *
+ * The font is already referenced in base.css via --font-sans variable.
+ * Fallback stack: 'Mulish', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+ */
+
+/* Font display optimization */
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  /* Note: Actual font files loaded via Google Fonts link in HTML */
+}
+

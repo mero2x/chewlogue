@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="丸 (Maru) - Catalogue Statistics">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chewlogue.vercel.app/catalogue-stats">
+  <meta property="og:title" content="丸 (Maru) — Statistics">
+  <meta property="og:description" content="Catalogue statistics and insights">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="丸 (Maru) — Statistics">
+  <meta name="twitter:description" content="Catalogue statistics and insights">
+
+  <title>丸 (Maru) — Statistics</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="alternate icon" href="/assets/icons/favicon.ico">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/catalogue.css">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://chewlogue.vercel.app/catalogue-stats">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="/" class="nav-logo" aria-label="Home">丸</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Blog</a></li>
+        <li><a href="/catalogue.html" class="nav-link">Catalogue</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Back Link -->
+      <div class="stats-header">
+        <a href="/catalogue.html" class="btn btn-ghost">← Back to Catalogue</a>
+        <h1 class="stats-page-title">Statistics</h1>
+      </div>
+
+      <!-- Summary Stats -->
+      <section class="stats-section" aria-label="Summary statistics">
+        <h2 class="stats-section-title">Overview</h2>
+        <div class="stats-grid" id="summary-stats">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Rating Distribution -->
+      <section class="stats-section" aria-label="Rating distribution">
+        <h2 class="stats-section-title">Rating Distribution</h2>
+        <div class="chart-container" id="rating-chart">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Genre Breakdown -->
+      <section class="stats-section" aria-label="Genre breakdown">
+        <h2 class="stats-section-title">Top Genres</h2>
+        <div class="chart-container" id="genre-chart">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Timeline -->
+      <section class="stats-section" aria-label="Watch timeline">
+        <h2 class="stats-section-title">Watch Timeline</h2>
+        <div class="chart-container" id="timeline-chart">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Release Decades -->
+      <section class="stats-section" aria-label="Release decades">
+        <h2 class="stats-section-title">Release Decades</h2>
+        <div class="chart-container" id="decades-chart">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="text-secondary text-sm text-center">
+        © 2024 丸 (Maru) — Built with vanilla web technologies
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/catalogue-stats.js"></script>
+</body>
+</html>
+

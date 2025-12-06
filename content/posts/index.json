@@ -1,0 +1,50 @@
+{
+  "posts": [
+    {
+      "slug": "tokyo-nights",
+      "title": "Tokyo Nights",
+      "date": "2024-12-10",
+      "type": "photoset",
+      "thumbnail": "/assets/images/tokyo-nights/thumb.jpg",
+      "tags": ["travel", "photography", "japan"],
+      "excerpt": "Walking through Shibuya at night, the neon lights reflecting off the wet streets."
+    },
+    {
+      "slug": "morning-coffee",
+      "title": "Morning Coffee",
+      "date": "2024-12-08",
+      "type": "photo",
+      "thumbnail": "/assets/images/morning-coffee/thumb.jpg",
+      "tags": ["lifestyle", "photography"],
+      "excerpt": "The perfect start to a quiet morning."
+    },
+    {
+      "slug": "minimalism-thoughts",
+      "title": "Thoughts on Minimalism",
+      "date": "2024-12-05",
+      "type": "text",
+      "thumbnail": null,
+      "tags": ["philosophy", "lifestyle"],
+      "excerpt": "Less is more. A simple phrase that holds profound meaning in our cluttered world. What does minimalism truly mean in 2024?"
+    },
+    {
+      "slug": "favorite-quote",
+      "title": "A Quote That Resonates",
+      "date": "2024-12-03",
+      "type": "quote",
+      "thumbnail": null,
+      "tags": ["inspiration"],
+      "excerpt": "The best code is no code. The second best is simple code that does exactly what's needed and nothing more."
+    },
+    {
+      "slug": "autumn-walk",
+      "title": "Autumn Walk",
+      "date": "2024-11-28",
+      "type": "photoset",
+      "thumbnail": "/assets/images/autumn-walk/thumb.jpg",
+      "tags": ["nature", "photography", "seasons"],
+      "excerpt": "The leaves are turning, and the air is crisp. Perfect weather for a long walk."
+    }
+  ]
+}
+

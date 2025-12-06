@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="丸 (Maru) - A minimalist personal blog and movie catalogue">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chewlogue.vercel.app/post/">
+  <meta property="og:title" content="丸 (Maru) — Post">
+  <meta property="og:description" content="A minimalist personal blog and movie catalogue">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="丸 (Maru) — Post">
+  <meta name="twitter:description" content="A minimalist personal blog and movie catalogue">
+
+  <title>丸 (Maru) — Post</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="alternate icon" href="/assets/icons/favicon.ico">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/blog.css">
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.8/dist/purify.min.js"></script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="/" class="nav-logo" aria-label="Home">丸</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Blog</a></li>
+        <li><a href="/catalogue.html" class="nav-link">Catalogue</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Back Button -->
+      <div class="post-header-actions">
+        <a href="/" class="btn btn-ghost" id="back-button">
+          ← Back to Blog
+        </a>
+      </div>
+
+      <!-- Post Container -->
+      <article class="post-detail" id="post-detail" role="article">
+        <!-- Loading State -->
+        <div class="loading-state" id="loading-state">
+          <div class="loading-spinner"></div>
+          <p class="text-secondary">Loading post...</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" id="error-state" style="display: none;">
+          <h1>Post Not Found</h1>
+          <p class="text-secondary">The post you're looking for doesn't exist.</p>
+          <a href="/" class="btn btn-primary">Return to Blog</a>
+        </div>
+
+        <!-- Post Content (populated by JavaScript) -->
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="text-secondary text-sm text-center">
+        © 2024 丸 (Maru) — Built with vanilla web technologies
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/markdown.js"></script>
+  <script type="module" src="/js/router.js"></script>
+  <script type="module" src="/js/lightbox.js"></script>
+  <script type="module" src="/js/blog.js"></script>
+  <script type="module" src="/js/post-detail.js"></script>
+</body>
+</html>
+

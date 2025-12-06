@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="丸 (Maru) - A minimalist personal blog and movie catalogue">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chewlogue.vercel.app/">
+  <meta property="og:title" content="丸 (Maru)">
+  <meta property="og:description" content="A minimalist personal blog and movie catalogue">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="丸 (Maru)">
+  <meta name="twitter:description" content="A minimalist personal blog and movie catalogue">
+
+  <title>丸 (Maru) — Blog</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="alternate icon" href="/assets/icons/favicon.ico">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/blog.css">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://chewlogue.vercel.app/">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="/" class="nav-logo" aria-label="Home">丸</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link nav-link-active">Blog</a></li>
+        <li><a href="/catalogue.html" class="nav-link">Catalogue</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Filter Bar -->
+      <section class="filter-bar" aria-label="Filter posts by tag">
+        <div class="filter-bar-content">
+          <h2 class="sr-only">Filter posts</h2>
+          <div class="tag-list" id="tag-list" role="list">
+            <!-- Tags will be populated by JavaScript -->
+          </div>
+          <button class="btn btn-ghost btn-sm" id="clear-filter" style="display: none;">
+            Clear filter
+          </button>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section class="gallery-section" aria-label="Blog posts">
+        <div class="gallery-grid" id="gallery-grid" role="list">
+          <!-- Posts will be populated by JavaScript -->
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loading-state">
+          <div class="loading-spinner"></div>
+          <p class="text-secondary">Loading posts...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <p class="text-secondary">No posts found.</p>
+        </div>
+
+        <!-- Load More Button -->
+        <div class="load-more-container" id="load-more-container" style="display: none;">
+          <button class="btn btn-secondary" id="load-more-btn">
+            Load More
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="text-secondary text-sm text-center">
+        © 2024 丸 (Maru) — Built with vanilla web technologies
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/blog.js"></script>
+</body>
+</html>
+

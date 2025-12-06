@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="丸 (Maru) - Movie and TV catalogue">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chewlogue.vercel.app/catalogue">
+  <meta property="og:title" content="丸 (Maru) — Catalogue">
+  <meta property="og:description" content="Movie and TV catalogue">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="丸 (Maru) — Catalogue">
+  <meta name="twitter:description" content="Movie and TV catalogue">
+
+  <title>丸 (Maru) — Catalogue</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="alternate icon" href="/assets/icons/favicon.ico">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/catalogue.css">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://chewlogue.vercel.app/catalogue">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="/" class="nav-logo" aria-label="Home">丸</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Blog</a></li>
+        <li><a href="/catalogue.html" class="nav-link nav-link-active">Catalogue</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Filter and Sort Controls -->
+      <section class="catalogue-controls" aria-label="Filter and sort catalogue">
+        <div class="catalogue-controls-content">
+          <!-- Type Filter -->
+          <div class="type-filter" role="group" aria-label="Filter by type">
+            <button class="type-filter-btn" data-type="all" aria-pressed="true">All</button>
+            <button class="type-filter-btn" data-type="movie" aria-pressed="false">Movies</button>
+            <button class="type-filter-btn" data-type="tv" aria-pressed="false">TV</button>
+          </div>
+
+          <div style="display: flex; gap: var(--space-4); align-items: center;">
+            <!-- Stats Link -->
+            <a href="/catalogue-stats.html" class="btn btn-ghost btn-sm">View Statistics</a>
+
+            <!-- Sort Dropdown -->
+            <div class="sort-control">
+              <label for="sort-select" class="sr-only">Sort by</label>
+              <select id="sort-select" class="select" aria-label="Sort by">
+                <option value="date-desc">Date (Newest)</option>
+                <option value="date-asc">Date (Oldest)</option>
+                <option value="rating-desc">Rating (High to Low)</option>
+                <option value="rating-asc">Rating (Low to High)</option>
+                <option value="title-asc">Title (A-Z)</option>
+                <option value="title-desc">Title (Z-A)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Poster Grid -->
+      <section class="catalogue-section" aria-label="Movie and TV catalogue">
+        <div class="poster-grid" id="poster-grid" role="list">
+          <!-- Posters will be populated by JavaScript -->
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loading-state">
+          <div class="loading-spinner"></div>
+          <p class="text-secondary">Loading catalogue...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <p class="text-secondary">No entries found.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Detail Panel (hidden by default) -->
+  <aside class="detail-panel" id="detail-panel" role="complementary" aria-label="Entry details" aria-hidden="true">
+    <div class="detail-panel-content" id="detail-panel-content">
+      <!-- Content populated by JavaScript -->
+    </div>
+    <button class="detail-panel-close" id="detail-panel-close" aria-label="Close panel">
+      ×
+    </button>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="text-secondary text-sm text-center">
+        © 2024 丸 (Maru) — Built with vanilla web technologies
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/router.js"></script>
+  <script type="module" src="/js/catalogue.js"></script>
+</body>
+</html>
+
